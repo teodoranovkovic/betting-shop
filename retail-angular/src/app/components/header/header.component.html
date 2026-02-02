@@ -1,0 +1,49 @@
+<header class="app-header">
+  <div class="header-content">
+    <div class="logo">
+      <h1>DualSOFT</h1>
+    </div>
+    <nav class="tabs">
+      <a
+        *ngFor="let tab of tabs"
+        [routerLink]="tab.route"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: tab.route === '/' }"
+        class="tab">
+        <span class="material-symbols-outlined icon" aria-hidden="true">{{ tab.icon }}</span>
+        <span class="label">{{ tab.label }}</span>
+      </a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="user-info" *ngIf="userInfo$ | async as userInfo">
+        <div class="user-details">
+          <div class="user-name">
+            <span class="material-symbols-outlined" aria-hidden="true">account_circle</span>
+            <span class="user-text">{{ userInfo.sub || userInfo.username || 'User' }}</span>
+          </div>
+          <div class="user-meta" *ngIf="userInfo">
+            <span *ngIf="userInfo.location" class="user-item">Location: {{ userInfo.location }}</span>
+            <span *ngIf="userInfo.terminal" class="user-item">Terminal: {{ userInfo.terminal }}</span>
+            <span *ngIf="userInfo.roles" class="user-item">{{ userInfo.roles }}</span>
+          </div>
+        </div>
+      </div>
+      <button class="icon-btn" type="button" title="Notifications" aria-label="Notifications">
+        <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
+      </button>
+
+      <button class="icon-btn logout-btn" type="button" title="Logout" aria-label="Logout" (click)="logout()">
+        <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+      </button>
+       <button
+        class="icon-btn"
+        type="button"
+        [attr.aria-label]="isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'"
+        [title]="isDarkMode ? 'Light mode' : 'Dark mode'"
+        (click)="toggleTheme()">
+        <span class="material-symbols-outlined" aria-hidden="true">{{ isDarkMode ? 'light_mode' : 'dark_mode' }}</span>
+      </button>
+    </div>
+  </div>
+</header>

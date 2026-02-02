@@ -1,0 +1,153 @@
+<div class="shell" [class.collapsed]="isSidebarCollapsed">
+  <button
+    type="button"
+    class="sidebar-toggle-float"
+    (click)="toggleSidebar()"
+    [title]="isSidebarCollapsed ? ('shell.sidebarExpand' | t) : ('shell.sidebarCollapse' | t)"
+    [attr.aria-label]="isSidebarCollapsed ? ('shell.sidebarExpand' | t) : ('shell.sidebarCollapse' | t)"
+  >
+    <span class="material-symbols-outlined" aria-hidden="true">{{ isSidebarCollapsed ? 'chevron_right' : 'chevron_left' }}</span>
+  </button>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="sidebar-header">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">DS</div>
+          <div class="brand-text">
+            <div class="title">DualSOFT</div>
+            <div class="subtitle">Retail</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-title">{{ 'nav.section.main' | t }}</div>
+      <nav class="nav">
+        <a
+          routerLink="/virtual-games"
+          routerLinkActive="active"
+          [attr.aria-label]="'nav.virtualGames' | t"
+          [attr.title]="'nav.virtualGames' | t"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">casino</span>
+          <span class="label">{{ 'nav.virtualGames' | t }}</span>
+        </a>
+        <a
+          routerLink="/tickets"
+          routerLinkActive="active"
+          [attr.aria-label]="'nav.tickets' | t"
+          [attr.title]="'nav.tickets' | t"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">confirmation_number</span>
+          <span class="label">{{ 'nav.tickets' | t }}</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-title">{{ 'nav.section.system' | t }}</div>
+      <nav class="nav">
+        <a
+          routerLink="/print-monitor"
+          routerLinkActive="active"
+          [attr.aria-label]="'nav.printMonitor' | t"
+          [attr.title]="'nav.printMonitor' | t"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">monitoring</span>
+          <span class="label">{{ 'nav.printMonitor' | t }}</span>
+        </a>
+        <a
+          routerLink="/settings"
+          routerLinkActive="active"
+          [attr.aria-label]="'nav.settings' | t"
+          [attr.title]="'nav.settings' | t"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">settings</span>
+          <span class="label">{{ 'nav.settings' | t }}</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer">
+      <button
+        type="button"
+        class="link"
+        (click)="logout()"
+        [attr.aria-label]="'nav.logout' | t"
+        [attr.title]="'nav.logout' | t"
+      >
+        <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+        <span class="label">{{ 'nav.logout' | t }}</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="content">
+    <header class="topbar">
+      <div class="topbar-title">{{ pageTitleKey | t }}</div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" type="button" [title]="'shell.theme' | t" [attr.aria-label]="'shell.theme' | t" (click)="toggleTheme()">
+          <span class="material-symbols-outlined" aria-hidden="true">{{ isDarkMode ? 'light_mode' : 'dark_mode' }}</span>
+        </button>
+
+        <div class="user-menu" *ngIf="username$ | async as username">
+          <div class="user-pill" tabindex="0" role="button" [attr.aria-label]="'shell.userInfo' | t">
+            <span class="material-symbols-outlined" aria-hidden="true">account_circle</span>
+            <span class="user-name">{{ username }}</span>
+            <ng-container *ngIf="userInfo$ | async as userInfo">
+              <span class="chip" *ngIf="userInfo.location">{{ userInfo.location }}</span>
+              <span class="chip" *ngIf="userInfo.terminal">T{{ userInfo.terminal }}</span>
+            </ng-container>
+            <span class="env">local</span>
+          </div>
+
+          <div class="user-card" role="dialog" aria-label="User details">
+            <div class="user-card__header">
+              <span class="material-symbols-outlined" aria-hidden="true">badge</span>
+              <div class="user-card__title">{{ username }}</div>
+            </div>
+
+            <ng-container *ngIf="userInfo$ | async as userInfo; else noUserInfo">
+              <div class="user-card__grid">
+                <div class="row">
+                  <div class="k">{{ 'user.environment' | t }}</div>
+                  <div class="v">local</div>
+                </div>
+
+                <div class="row" *ngIf="userInfo.location">
+                  <div class="k">{{ 'user.location' | t }}</div>
+                  <div class="v">{{ userInfo.location }}</div>
+                </div>
+
+                <div class="row" *ngIf="userInfo.terminal">
+                  <div class="k">{{ 'user.terminal' | t }}</div>
+                  <div class="v">T{{ userInfo.terminal }}</div>
+                </div>
+
+                <div class="row" *ngIf="userInfo.roles || userInfo.role">
+                  <div class="k">{{ 'user.roles' | t }}</div>
+                  <div class="v">{{ userInfo.roles?.join ? userInfo.roles.join(', ') : (userInfo.roles || userInfo.role) }}</div>
+                </div>
+
+                <div class="row" *ngIf="userInfo.exp">
+                  <div class="k">{{ 'user.tokenExpires' | t }}</div>
+                  <div class="v">{{ (userInfo.exp * 1000) | date:'medium' }}</div>
+                </div>
+              </div>
+            </ng-container>
+
+            <ng-template #noUserInfo>
+              <div class="user-card__empty">{{ 'user.noDetails' | t }}</div>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

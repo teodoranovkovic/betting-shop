@@ -1,0 +1,7 @@
+<app-shell *ngIf="isAuthenticated$ | async; else unauth"></app-shell>
+
+<ng-template #unauth>
+	<main class="main-content">
+		<router-outlet />
+	</main>
+</ng-template>

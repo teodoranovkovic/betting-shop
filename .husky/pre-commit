@@ -1,0 +1,10 @@
+#!/usr/bin/env sh
+
+# 1) Format staged files
+npm run -s lint-staged
+
+# 2) Lint Angular (fail on warnings)
+npm --prefix retail-angular run -s lint -- --max-warnings=0
+
+# 3) Build Angular (fast dev build)
+npm --prefix retail-angular run -s build -- --configuration development

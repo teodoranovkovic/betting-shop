@@ -1,0 +1,27 @@
+<section class="page">
+  <header class="page-header">
+    <h2>{{ 'settings.title' | t }}</h2>
+    <p class="muted">{{ 'settings.subtitle' | t }}</p>
+  </header>
+
+  <div class="card">
+    <div class="card-title">{{ 'settings.language.title' | t }}</div>
+    <div class="card-body">
+      <p class="muted" style="margin-top:0">{{ 'settings.language.description' | t }}</p>
+
+      <div class="lang-row" *ngIf="lang$ | async as lang">
+        <button type="button" class="lang-btn" [class.active]="lang === 'sr'" (click)="setLanguage('sr')">
+          {{ 'settings.language.sr' | t }}
+        </button>
+        <button type="button" class="lang-btn" [class.active]="lang === 'en'" (click)="setLanguage('en')">
+          {{ 'settings.language.en' | t }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">{{ 'settings.general.title' | t }}</div>
+    <div class="card-body muted">{{ 'settings.general.todo' | t }}</div>
+  </div>
+</section>

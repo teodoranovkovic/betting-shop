@@ -1,0 +1,57 @@
+<div class="print-test-container">
+  <h2>🖨️ {{ 'printTest.title' | t }}</h2>
+
+  <div class="status-badge" [class.electron]="isElectron">
+    {{ isElectron ? ('printTest.electronMode' | t) : ('printTest.browserMode' | t) }}
+  </div>
+
+  <div class="section">
+    <h3>{{ 'printTest.testPrintTitle' | t }}</h3>
+    <button class="btn btn-primary" (click)="testPrint()">
+      {{ 'printTest.testPrintButton' | t }}
+    </button>
+  </div>
+
+  <div class="section">
+    <h3>{{ 'printTest.customTicketTitle' | t }}</h3>
+    <textarea [(ngModel)]="ticketContent"
+      rows="6" [placeholder]="'printTest.customTicketPlaceholder' | t">
+    </textarea>
+    <button class="btn btn-success" (click)="printTicket()">
+      {{ 'printTest.printTicketButton' | t }}
+    </button>
+  </div>
+
+  <div class="section">
+    <h3>{{ 'printTest.printerStatusTitle' | t }}</h3>
+    <button class="btn btn-info" (click)="checkStatus()">
+      {{ 'printTest.checkStatusButton' | t }}
+    </button>
+
+    <div *ngIf="printerStatus && !printerStatus.loading" class="result-box">
+      <div *ngIf="printerStatus.success">
+        <strong>{{ 'printTest.statusLabel' | t }}:</strong> {{ printerStatus.data?.status }}<br>
+        <strong>{{ 'printTest.printerLabel' | t }}:</strong> {{ printerStatus.data?.printerName || ('common.na' | t) }}<br>
+        <strong>{{ 'printTest.messageLabel' | t }}:</strong> {{ printerStatus.data?.message }}
+      </div>
+      <div *ngIf="!printerStatus.success" class="error">
+        ❌ {{ printerStatus.error }}
+      </div>
+    </div>
+  </div>
+
+  <div class="section" *ngIf="printResult">
+    <h3>{{ 'printTest.lastResultTitle' | t }}</h3>
+    <div class="result-box">
+      <div *ngIf="printResult.loading">
+        ⏳ {{ 'printTest.printing' | t }}
+      </div>
+      <div *ngIf="!printResult.loading && printResult.success" class="success">
+        ✅ {{ printResult.data?.message || printResult.message }}
+      </div>
+      <div *ngIf="!printResult.loading && !printResult.success" class="error">
+        ❌ {{ printResult.error }}
+      </div>
+    </div>
+  </div>
+</div>

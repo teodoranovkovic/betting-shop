@@ -1,0 +1,58 @@
+### Node / package managers
+node_modules/
+**/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+### Build outputs (Angular/Electron)
+dist/
+out/
+build/
+electron/dist/
+.angular/cache/
+retail-angular/dist/
+dist-electron/
+release/
+
+### Electron-builder / packaged artifacts
+dist-electron/*.AppImage
+dist-electron/*.deb
+dist-electron/*.rpm
+dist-electron/linux-unpacked/
+dist-electron/win-unpacked/
+dist-electron/mac/
+
+### Environment / secrets
+.env
+.env.*
+!.env.example
+
+### Logs
+*.log
+
+### TypeScript build cache
+*.tsbuildinfo
+
+### Lint/format caches
+.eslintcache
+.stylelintcache
+.prettiercache
+
+### Editor swap files
+*.swp
+*.swo
+*.swx
+
+### Generic caches
+.cache/
+
+### OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+### Project-specific
+java-service/

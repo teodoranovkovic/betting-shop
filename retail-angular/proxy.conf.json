@@ -1,0 +1,11 @@
+{
+  "/api": {
+    "target": "https://app.dualsoft.net:8383/bet-user-auth",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug",
+    "pathRewrite": {
+      "^/api": ""
+    }
+  }
+}

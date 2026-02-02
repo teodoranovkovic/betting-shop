@@ -1,0 +1,149 @@
+<div class="pm">
+  <section class="card pm-header">
+    <div class="pm-title">
+      <span class="material-symbols-outlined" aria-hidden="true">print</span>
+      <h1>{{ 'printMonitor.title' | t }}</h1>
+    </div>
+
+    <div class="pm-chips">
+      <span class="chip info" [class.on]="isElectron">
+        <span class="material-symbols-outlined" aria-hidden="true">bolt</span>
+        <span>{{ isElectron ? ('printMonitor.electronMode' | t) : ('printMonitor.browserMode' | t) }}</span>
+      </span>
+
+      <span class="chip" [class.ok]="rabbitConnected" [class.bad]="!rabbitConnected">
+        <span class="dot" aria-hidden="true"></span>
+        <span>{{ 'printMonitor.rabbit' | t }}: {{ rabbitConnected ? ('printMonitor.connected' | t) : ('printMonitor.disconnected' | t) }}</span>
+      </span>
+
+      <span class="chip" *ngIf="terminalId">
+        <span class="material-symbols-outlined" aria-hidden="true">terminal</span>
+        <span>{{ 'printMonitor.terminal' | t }}: {{ terminalId }}</span>
+      </span>
+
+      <span class="chip" *ngIf="locationId">
+        <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+        <span>{{ 'printMonitor.location' | t }}: {{ locationId }}</span>
+      </span>
+
+      <span class="chip" *ngIf="lastPrintTime">
+        <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+        <span>{{ 'printMonitor.lastPrint' | t }}: {{ lastPrintTime | date:'short' }}</span>
+      </span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <div class="card-title">{{ 'printMonitor.printerConfig' | t }}</div>
+      <div class="card-actions">
+        <button class="btn" type="button" (click)="loadPrinters()">
+          <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+          <span>{{ 'printMonitor.refresh' | t }}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="empty" *ngIf="!isElectron">
+      <div class="empty-title">{{ 'printMonitor.electronNotAvailableTitle' | t }}</div>
+      <div class="empty-sub">
+        {{ 'printMonitor.electronNotAvailableSub' | t }}
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label class="field">
+        <span class="label">{{ 'printMonitor.selectPrinter' | t }}</span>
+        <select [(ngModel)]="selectedPrinter">
+          <option *ngFor="let printer of printers" [value]="printer.name">
+            {{ printer.displayName || printer.name }}
+          </option>
+        </select>
+      </label>
+
+      <button class="btn primary" type="button" (click)="testPrint()" [disabled]="!selectedPrinter">
+        <span class="material-symbols-outlined" aria-hidden="true">print</span>
+        <span>{{ 'printMonitor.testPrint' | t }}</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <div class="card-title">{{ 'printMonitor.printJobs' | t }} ({{ printJobs.length }})</div>
+      <div class="card-actions">
+        <button class="btn danger" type="button" (click)="clearJobs()" *ngIf="printJobs.length > 0">
+          <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+          <span>{{ 'common.clear' | t }}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="list" *ngIf="printJobs.length > 0; else noJobs">
+      <div class="list-item" *ngFor="let job of printJobs" [class]="'status-' + job.status">
+        <div class="li-left">
+          <span class="status-icon material-symbols-outlined" aria-hidden="true">
+            {{ job.status === 'pending' ? 'hourglass_top' : (job.status === 'success' ? 'check_circle' : 'error') }}
+          </span>
+        </div>
+
+        <div class="li-body">
+          <div class="li-title">
+            {{ 'printMonitor.ticketId' | t }}: <span class="mono">{{ job.uniqueEntityId }}</span>
+            <span class="pill" [class.ok]="job.status === 'success'" [class.warn]="job.status === 'pending'" [class.bad]="job.status === 'error'">{{ ('printMonitor.status.' + job.status) | t }}</span>
+          </div>
+          <div class="li-sub" *ngIf="job.error">{{ job.error }}</div>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #noJobs>
+      <div class="empty">
+        <div class="empty-title">{{ 'printMonitor.noPrintJobs' | t }}</div>
+        <div class="empty-sub">{{ 'printMonitor.waitingJobs' | t }}</div>
+      </div>
+    </ng-template>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <div class="card-title">{{ 'printMonitor.allMessages' | t }} ({{ allRabbitMessages.length }})</div>
+      <div class="card-actions">
+        <button class="btn danger" type="button" (click)="clearAllMessages()" *ngIf="allRabbitMessages.length > 0">
+          <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+          <span>{{ 'common.clear' | t }}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="messages" *ngIf="allRabbitMessages.length > 0; else noMessages">
+      <div class="msg" *ngFor="let message of allRabbitMessages" [class]="'msg command-' + (message.command || 'unknown').toLowerCase()">
+        <div class="msg-head">
+          <div class="msg-title">
+            <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+            <span>{{ message.command || ('common.unknown' | t) }}</span>
+          </div>
+          <div class="msg-time">{{ message.timestamp | date:'HH:mm:ss' }}</div>
+        </div>
+
+        <div class="msg-body">
+          <div class="block" *ngIf="hasHeaders(message.headers)">
+            <div class="block-title">{{ 'printMonitor.headers' | t }}</div>
+            <pre class="code">{{ formatJson(message.headers) }}</pre>
+          </div>
+          <div class="block">
+            <div class="block-title">{{ 'printMonitor.content' | t }}</div>
+            <pre class="code">{{ message.content }}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #noMessages>
+      <div class="empty">
+        <div class="empty-title">{{ 'printMonitor.noMessages' | t }}</div>
+        <div class="empty-sub">{{ 'printMonitor.waitingMessages' | t }}</div>
+      </div>
+    </ng-template>
+  </section>
+</div>

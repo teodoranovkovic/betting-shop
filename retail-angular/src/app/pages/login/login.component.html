@@ -1,0 +1,49 @@
+<div class="login-container">
+  <div class="login-card" role="region" [attr.aria-label]="'login.title' | t">
+    <div class="login-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">DS</div>
+        <div class="brand-text">
+          <h1>{{ 'login.title' | t }}</h1>
+          <p class="muted">{{ 'login.subtitle' | t }}</p>
+        </div>
+      </div>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" class="login-form">
+      <div class="form-group">
+        <label for="username">{{ 'login.username' | t }}</label>
+        <div class="input-wrapper">
+          <span class="material-symbols-outlined input-icon" aria-hidden="true">person</span>
+          <input type="text" id="username" [(ngModel)]="username" name="username"
+                    [placeholder]="'login.usernamePlaceholder' | t" [disabled]="isLoading"
+            required/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">{{ 'login.password' | t }}</label>
+        <div class="input-wrapper">
+          <span class="material-symbols-outlined input-icon" aria-hidden="true">lock</span>
+          <input type="password" id="password" [(ngModel)]="password" name="password"
+            [placeholder]="'login.passwordPlaceholder' | t" [disabled]="isLoading"
+            required/>
+        </div>
+      </div>
+
+      <div class="error-message" *ngIf="errorMessage" role="alert" aria-live="polite">
+        <span class="material-symbols-outlined" aria-hidden="true">error</span>
+        <span>{{ errorMessage }}</span>
+      </div>
+
+      <button type="submit" class="btn-login" [disabled]="isLoading" >
+        <span *ngIf="!isLoading">{{ 'login.signIn' | t }}</span>
+        <span *ngIf="isLoading">{{ 'login.signingIn' | t }}</span>
+      </button>
+    </form>
+
+    <div class="login-footer">
+      <p>{{ 'login.footer' | t }}</p>
+    </div>
+  </div>
+</div>

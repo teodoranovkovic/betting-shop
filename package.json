@@ -1,0 +1,93 @@
+{
+  "name": "betting-shop",
+  "version": "1.0.0",
+  "description": "Betting Shop - Electron + Angular",
+  "main": "electron/main.js",
+  "homepage": "https://dualsoft.net",
+  "author": "DualSoft <support@dualsoft.net>",
+  "license": "MIT",
+  "scripts": {
+    "prepare": "husky",
+    "ng:serve": "cd retail-angular && npm start",
+    "ng:build": "cd retail-angular && npm run build",
+    "icons:generate": "node scripts/generate-icons.cjs",
+    "electron:compile": "tsc -p electron/tsconfig.json",
+    "electron": "npm run electron:compile && electron .",
+    "electron:dev": "npm run electron:compile && electron . --dev",
+    "start": "concurrently \"npm run ng:serve\" \"wait-on http://localhost:4200 && npm run electron:dev\"",
+    "lint-staged": "lint-staged",
+    "build": "npm run ng:build && npm run icons:generate && npm run electron:compile && electron-builder",
+    "build:linux": "npm run ng:build && npm run icons:generate && npm run electron:compile && electron-builder --linux",
+    "build:win": "npm run ng:build && npm run icons:generate && npm run electron:compile && electron-builder --win",
+    "build:mac": "npm run ng:build && npm run icons:generate && npm run electron:compile && electron-builder --mac"
+  },
+  "build": {
+    "appId": "net.dualsoft.bettingshop",
+    "productName": "Betting Shop",
+    "icon": "electron/assets/icon.png",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "electron/**/*",
+      "retail-angular/dist/**/*"
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility",
+      "maintainer": "DualSoft <support@dualsoft.net>"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "electron/assets/icon.ico"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.utilities",
+      "icon": "electron/assets/icon.icns"
+    },
+    "extraResources": []
+  },
+  "keywords": [
+    "kiosk",
+    "electron",
+    "angular",
+    "betting"
+  ],
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,json,css,scss,md,yml,yaml,html}": [
+      "prettier --write"
+    ]
+  },
+  "devDependencies": {
+    "@fiahfy/icns": "^0.0.7",
+    "@fiahfy/ico": "^0.0.5",
+    "@types/amqplib": "^0.10.8",
+    "@types/node": "^25.2.0",
+    "concurrently": "^8.2.2",
+    "electron": "^28.1.0",
+    "electron-builder": "^24.9.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.5.2",
+    "prettier": "^3.8.1",
+    "typescript": "^5.9.3",
+    "wait-on": "^7.2.0"
+  },
+  "dependencies": {
+    "amqplib": "^0.10.9",
+    "axios": "^1.6.5",
+    "bwip-js": "^4.8.0",
+    "dotenv": "^16.4.7",
+    "escpos": "^3.0.0-alpha.6",
+    "escpos-usb": "^3.0.0-alpha.4",
+    "fast-xml-parser": "^4.5.3",
+    "pngjs": "^7.0.0"
+  }
+}

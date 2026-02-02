@@ -1,0 +1,19 @@
+{
+  "name": "betting-shop-electron",
+  "version": "1.0.0",
+  "description": "Betting Shop with Electron + Angular + Java Print Service",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev"
+  },
+  "keywords": ["betting", "pos", "electron"],
+  "author": "DualSoft",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.1.0"
+  },
+  "dependencies": {
+    "axios": "^1.6.5"
+  }
+}
